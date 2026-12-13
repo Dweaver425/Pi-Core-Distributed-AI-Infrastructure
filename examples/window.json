@@ -1,0 +1,10 @@
+{
+  "port": 2203,
+  "events": [
+    ["normal", true, true, true],
+    ["primary proxy down", false, true, true],
+    ["both proxies down", false, false, true],
+    ["target unavailable", true, true, false],
+    ["recovery", true, true, true]
+  ]
+}

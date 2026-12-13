@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+replay.html
+.env*
+*.key
+*.pem
+*.db*
+*.log
+*.zip
+*.jsonl
+private*/
+node_modules/

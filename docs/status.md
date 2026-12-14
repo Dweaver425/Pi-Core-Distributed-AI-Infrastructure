@@ -23,6 +23,4 @@ I enrolled two independent outbound checks for the off-site host and Uptime Kuma
 
 ## My development priorities
 
-My first priority is to finish the second experimental window and verify that stable production service has been restored. I have not marked restoration complete. Reliable operation at 156 thousand tokens remains a qualification goal.
-
-[See my nine priorities in order](../README.md#my-development-priorities).
+[See the nine next steps, from restoring service to testing a context of 156,000 tokens.](../README.md#my-development-priorities)

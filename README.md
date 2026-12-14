@@ -2,27 +2,25 @@
 
 **Dylan Weaver · Distributed systems, reliability engineering and local inference**
 
-I built Pi-Core to coordinate work between private agents and run large models on hardware I manage. One question guides my design. **When is it safe to retry?** A gateway can answer locally while every remote request fails. An agent can commit work before its acknowledgement gets lost. A model can spend ten minutes processing a prompt before it sends the first token.
+I built Pi-Core to run large models on my own hardware and coordinate work between private agents. The hardest question turned out to be **when is it safe to retry?** A missing reply can mean a gateway is unreachable, a model is still processing a long prompt, or an agent finished the job and lost the acknowledgement. Each case calls for a different response.
 
 **[Read all 79 pages on GitHub](docs/Full-Report.md)** · [Download the complete report](https://github.com/Dweaver425/Pi-Core-Distributed-AI-Infrastructure/raw/refs/heads/main/docs/Pi-Core-Portfolio.pdf) · [Run my offline example](#run-the-offline-experiment)
 
-I combined a one-page guide, my 16-page illustrated report and my 62-page engineering specification in one volume.
+The full report includes a one-page guide, a [16-page technical report](docs/PI_CORE_PORTFOLIO_TECHNICAL_REPORT.pdf) and a [62-page engineering specification](docs/SWE_PROJECT_SPECIFICATION_AND_DESIGN_v2.1.pdf).
 
 ## What I built
 
-I chose the host roles, defined the access and recovery requirements, authorized maintenance and set acceptance criteria for inference experiments. I keep the coordinator, dashboards and monitoring on separate hosts so I can investigate a failure while part of the system is unavailable.
+I put the coordinator, dashboards and monitoring on separate hosts so I can still investigate a failure when part of the system goes down.
 
-![My control, persistence, monitoring and model execution paths](diagrams/architecture.svg)
+![How requests travel through Pi-Core](diagrams/architecture.svg)
 
-| Layer | My design decisions |
-|---|---|
-| Access | I use Debian, Ansible and systemd on four home Raspberry Pi nodes. HAProxy maps each gateway port to one fixed destination. Keepalived moves the shared address. I retain direct Secure Shell access for recovery. |
-| Agent coordination | I require explicit participation, project membership and peer authentication. I use stable receipts to reconcile retries and preserve a thread’s session across turns. The coordinator remains a single writer. |
-| Persistence | I keep PostgreSQL and authenticated usage collection on a Dell Linux server alongside Grafana, Homarr and my battery portal. |
-| Monitoring | I use Uptime Kuma and Beszel on a fifth, off-site Raspberry Pi. Two outbound Healthchecks.io heartbeats cover the host and monitoring service independently. |
-| Inference | I run Hermes and local inference on an NVIDIA GeForce RTX 5090 workstation. I use EXO across four Apple M4 Pro machines connected by Thunderbolt 5. My M1 Max is an optional development endpoint that can stay asleep. |
+- **Access.** Four Raspberry Pi nodes run Debian at home. I manage them with Ansible and systemd. HAProxy maps each port to a fixed destination, Keepalived moves the shared address, and direct Secure Shell access gives me a recovery path.
+- **Agent coordination.** Each peer must opt in, belong to the project and authenticate. A single coordinator records receipts so retries can be reconciled. Each thread keeps its session across turns.
+- **Storage and dashboards.** A Dell Linux server hosts PostgreSQL, authenticated usage collection, Grafana, Homarr and my battery portal.
+- **Monitoring.** A fifth Raspberry Pi runs Uptime Kuma and Beszel off-site. Separate Healthchecks.io heartbeats tell me whether the host and the monitoring service are alive.
+- **Inference.** I run Hermes and local models on an NVIDIA GeForce RTX 5090 workstation. EXO distributes work across four Apple M4 Pro machines over Thunderbolt 5. The optional M1 Max development machine can stay asleep.
 
-## Results I can substantiate
+## What I measured
 
 | Observation | What it tells me |
 |---|---|
@@ -46,7 +44,7 @@ The performance panel was empty at capture time. My latency figures come from sa
 
 ![Four-node EXO topology with host names removed](screenshots/inference/mesh.png)
 
-I use the topology to check membership. I use separate tests for memory pressure, communication and throughput. [Read my experimental admission study](docs/memory-admission.md).
+The topology shows which machines joined the cluster. Measuring memory pressure, communication and throughput takes separate tests. [Read my experimental admission study](docs/memory-admission.md).
 
 ![Synthetic task graph in the Command Center application](screenshots/orchestration/fixture.png)
 
@@ -61,7 +59,9 @@ python demo.py examples/window.json
 python -m unittest discover -s tests -v
 ```
 
-Open the generated **replay.html** locally. Across five events, ownership moves from the primary to the backup and then back to the primary for the last three events while the selected destination stays node-3. Both failed proxies produce a refusal. Eight tests cover the earlier priority defect, recovery, input checks and fixed identity. Delete replay.html after use. The model evaluates converged priorities and does not simulate Virtual Router Redundancy Protocol timing or connect to a service.
+Open **replay.html** locally and watch the five events. The backup takes over on the second event. The primary owns the last three. The destination stays fixed at `node-3`, and requests fail when both proxies are down.
+
+The replay evaluates priorities after they settle. It runs offline and leaves out Virtual Router Redundancy Protocol timing. Eight tests cover recovery, input validation, destination identity and an earlier priority bug. You can delete **replay.html** when you finish.
 
 [See the expected replay output](screenshots/networking/replay.png) · [Browse the synthetic input](examples/window.json) · [Inspect the tests](tests/test_demo.py)
 
@@ -71,20 +71,17 @@ I connect each requirement to a use case, static relationships, numbered message
 
 ## My development priorities
 
-My first priority is to finish the second experimental window and verify that stable production service has been restored. I have not marked restoration complete. Reliable operation at 156 thousand tokens remains a qualification goal.
+The second test window is still open. Here’s the order I’m working in.
 
-| Priority | Workstream | My objective |
-|---:|---|---|
-| 1 | Complete the second test window | I will close the experiment, restore the stable production configuration and verify service health. |
-| 2 | Memory after cancellation | I will measure how long memory stays unavailable after cancellation and compare it with the reservation ledger. |
-| 3 | Peak memory during admission | I will compare predicted memory with short-lived peaks on every machine and account for the highest demand. |
-| 4 | Temporary and structural refusals | I will distinguish a temporary shortage that warrants a retry from a request that cannot fit even after recovery. |
-| 5 | Hermes context management | I will keep the gateway agent within its context budget as the conversation and tool results grow. |
-| 6 | Cache budget enforcement | I will check that updates to existing entries respect the same memory budget as new entries. |
-| 7 | Prefix eviction | I will test how to retain useful prefixes without evicting unrelated entries after a short match. |
-| 8 | Distributed eviction | I will coordinate cache eviction across machines and measure how local pressure affects the group. |
-| 9 | Integrated qualification | I will work toward reliable operation at 156 thousand tokens under repeated, mixed and concurrent requests. |
-
+1. **Restore stable service.** Finish the experiment, restore the production configuration and check service health.
+2. **Track memory after cancellation.** Compare when the ledger releases a reservation with when the machine can use that memory again.
+3. **Account for peak demand.** Compare predictions with brief memory spikes on every machine and use the highest demand when deciding whether a request fits.
+4. **Decide when to retry.** Separate temporary shortages from requests that still won’t fit after memory recovers.
+5. **Keep Hermes within its context limit** as conversations and tool results grow.
+6. **Enforce the cache budget** on updates as well as new entries.
+7. **Preserve useful prefixes.** Test whether a short match can evict unrelated entries.
+8. **Coordinate eviction across machines.** Measure how pressure on one machine affects the rest of the group.
+9. **Test a context of 156,000 tokens** with repeated, mixed and concurrent requests. Reliable operation at that length is still a goal.
 
 ## My role and assistance
 

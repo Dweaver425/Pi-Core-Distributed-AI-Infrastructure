@@ -2,52 +2,53 @@
 
 **Dylan Weaver · Distributed systems, reliability engineering and local inference**
 
-Pi-Core coordinates opt-in work between artificial intelligence agents, keeps four small control hosts individually reachable and measures inference across four Apple silicon machines. One design question connects the project. **How can an operator tell whether work is safe to retry?**
+I built Pi-Core to coordinate work between private agents and run large models on hardware I manage. One question guides my design. **When is it safe to retry?** A gateway can answer locally while every remote request fails. An agent can commit work before its acknowledgement gets lost. A model can spend ten minutes processing a prompt before it sends the first token.
 
-A gateway can answer a ping with no healthy listener. An agent can stop reporting after committing a task. A large prompt can spend ten minutes in prefill. Each case calls for a different recovery decision.
+[Read my illustrated technical report](docs/PI_CORE_PORTFOLIO_TECHNICAL_REPORT.pdf) · [Explore the full engineering specification](docs/SWE_PROJECT_SPECIFICATION_AND_DESIGN_v2.1.pdf) · [Run my offline example](#run-the-offline-experiment)
 
-[Read the illustrated technical report](docs/PI_CORE_PORTFOLIO_TECHNICAL_REPORT.pdf) · [Inspect the benchmark notes](docs/measurements.md) · [Run the offline experiment](#run-the-offline-experiment)
+## What I built
 
-![Five independent paths for access, delegation, usage, monitoring and inference](diagrams/architecture.svg)
+I chose the host roles, defined the access and recovery requirements, authorized maintenance and set acceptance criteria for inference experiments. I keep the coordinator, dashboards and monitoring on separate hosts so I can investigate a failure while part of the system is unavailable.
 
-## Engineering decisions
+![My control, persistence, monitoring and model execution paths](diagrams/architecture.svg)
 
-| Boundary | Implementation and tradeoff |
+| Layer | My design decisions |
 |---|---|
-| Control | Four wired Raspberry Pi 3 Model B nodes, Debian 13, systemd and Ansible. Independent identities keep direct recovery possible. The workload did not justify Swarm or NATS on hosts with one gigabyte each. |
-| Ingress | HAProxy maps one frontend to one Secure Shell destination. A Keepalived election moves the address. A failed listener now costs 60 priority points, enough to reverse the 150 versus 100 election. Existing sessions can drop. |
-| Delegation | Hermes peers explicitly opt in. Per-peer authentication and project membership precede duplicate checks. Stable task receipts and persistent thread bindings allow reconciliation after a lost acknowledgement. The coordinator remains a single writer. |
-| Data | A separate Dell tier hosts authenticated token ingestion, PostgreSQL, Grafana, Homarr and probes. The database stays on loopback. A full observer queue must never block task execution. |
-| Observation | Independent Kuma checks and Beszel resource telemetry complement local host-key probes. Expected sleep is separated from actionable failures. A recurring check watches for hourly statistics conflicts. |
-| Inference | Four M4 Pro machines with 24 gigabytes each use a Thunderbolt 5 remote direct memory access fabric for EXO tensor parallelism. Per-rank headroom limits usable context despite 96 gigabytes of nominal aggregate memory. |
+| Access | I use Debian, Ansible and systemd on four home Raspberry Pi nodes. HAProxy maps each gateway port to one fixed destination. Keepalived moves the shared address. I retain direct Secure Shell access for recovery. |
+| Agent coordination | I require explicit participation, project membership and peer authentication. I use stable receipts to reconcile retries and preserve a thread’s session across turns. The coordinator remains a single writer. |
+| Persistence | I keep PostgreSQL and authenticated usage collection on a Dell Linux server alongside Grafana, Homarr and my battery portal. |
+| Monitoring | I use Uptime Kuma and Beszel on a fifth, off-site Raspberry Pi. Two outbound Healthchecks.io heartbeats cover the host and monitoring service independently. |
+| Inference | I run Hermes and local inference on an NVIDIA GeForce RTX 5090 workstation. I use EXO across four Apple M4 Pro machines connected by Thunderbolt 5. My M1 Max is an optional development endpoint that can stay asleep. |
 
-## What the evidence supports
+## Results I can substantiate
 
-| Observation | Interpretation |
+| Observation | What it tells me |
 |---|---|
-| 10 of 10 reported activation gates, approximately 6.9 seconds to take over and approximately 5.0 seconds to return | No dual owner observed during the controlled checks. Boot persistence still needs a reboot test. |
-| 45.032 tokens per second reference, 42.838 after cooldown | Serial decode medians from 15 and nine requests respectively. The cooldown narrowly cleared the 5 percent threshold. |
-| 601.68 seconds cold, 1.66 seconds warm | One 130,614-token prompt and one eligible repeat. A cache hit changes time to first delta far more than decode speed. |
-| 133,492 input tokens accepted | Clean-window observation. Mixed-workload guidance remains at most 32 thousand tokens. The trial labeled 240 thousand tokens failed. |
-| 12 of 12 completed at concurrency four | The later experimental admission build completed 3 of 12 and deferred nine. Its flat reserve can overcount shared activation memory. |
+| Five nodes finished maintenance with zero pending upgrades and zero failed systemd units. | The coordinator returned in about two minutes. The gateway retained its owner during this window. |
+| 43 of 45 monitors were up at the fleet sweep. All 45 were up after a separate firewall repair. | The two alarms came from one unreachable service and its group. I verified remote access and credential acceptance separately. |
+| Gateway takeover took about 6.9 seconds and return took 5.0 seconds in an earlier drill. | I still plan for interrupted sessions and verify the destination after reconnecting. |
+| Median generation reached 45.032 tokens per second on the reference run and 42.838 after cooldown. | The cooldown narrowly met my five percent tolerance. |
+| One 130,614-token input took 601.68 seconds to first output. A repeated prefix took 1.66 seconds. | I distinguish initial processing from generation speed when setting timeouts. |
 
-The December 13, 2026 review recomputed these inference results from saved records. Gateway timings come from the activation report. No live workload was started for publication.
+[Read my firewall incident review](docs/firewall-recovery.md) · [Inspect the measurements](docs/measurements.md) · [Check implementation status](docs/status.md)
 
-![Live EXO topology with identifying names permanently obscured](screenshots/inference/mesh.png)
+## What the interfaces show
 
-*Live EXO topology, December 13. The six physical links are distinct from the management network.*
+![Uptime Kuma showing 45 monitors up](screenshots/monitoring/overview.png)
 
-## Monitoring and implementation
+This overview was captured separately from the repair. I use the dated incident record to establish the recovery sequence. [Gateway history](screenshots/monitoring/gateway.png) · [Beszel fleet](screenshots/monitoring/systems.png) · [Domain filtering](screenshots/networking/dns.png)
 
-![Live Grafana view of usage, including a panel with no data](screenshots/dashboards/telemetry.png)
+![Grafana token telemetry and an empty performance panel](screenshots/dashboards/telemetry.png)
 
-*Live Grafana overview. The empty inference panel is why the latency study uses independent benchmark records.*
+The performance panel was empty at capture time. My latency figures come from saved request records. [Homarr board](screenshots/dashboards/board.png) · [Battery portal](screenshots/dashboards/portal.png)
 
-A feeder once reported success while Kuma rejected heartbeats. Editing a monitor during an active hour invalidated the cached statistics and triggered a duplicate database key. The repair preserved heartbeat history, made the sender check the server response and verified the next hour boundary. [Gateway history](screenshots/monitoring/gateway.png) and [Domain Name System summary](screenshots/networking/dns.png) show separate service observations.
+![Four-node EXO topology with host names removed](screenshots/inference/mesh.png)
 
-![Synthetic graph in the actual Command Center laboratory application](screenshots/orchestration/fixture.png)
+I use the topology to check membership. I use separate tests for memory pressure, communication and throughput. [Read my experimental admission study](docs/memory-admission.md).
 
-*Fixture demonstration. The frozen viewer was seeded directly with synthetic events after its timed pump failed to unpack a nested batch. Live conversation capture remains disabled.*
+![Synthetic task graph in the Command Center application](screenshots/orchestration/fixture.png)
+
+**Synthetic demonstration.** The timed loader failed to process nested batches, so I used a directly seeded fixture for this view. Live conversation capture remains disabled. [Synthetic token accounting](screenshots/orchestration/usage.png)
 
 ## Run the offline experiment
 
@@ -62,10 +63,29 @@ Open the generated **replay.html** locally. Across five events, ownership moves 
 
 [See the expected replay output](screenshots/networking/replay.png) · [Browse the synthetic input](examples/window.json) · [Inspect the tests](tests/test_demo.py)
 
-## Method and attribution
+## How I verify changes
 
-Dylan Weaver directed the system requirements, deployment decisions, workload priorities and acceptance criteria. Hermes assisted development and experiments. Codex prepared this edition, checked artifacts, reran the frozen laboratory suites and authored the isolated replay. The engineering record connects requirements to use cases, static relationships, numbered communications and scenario checks. The private baseline rerun produced **137 passes and four skips**. Only the standalone replay suite ships here.
+I connect each requirement to a use case, static relationships, numbered messages, an operation contract and a verification record. I keep failed checks and distinguish reported operations from tests I can reproduce offline. The four private suites returned **137 passes and four skips**. All eight tests for the example in this repository passed.
 
-Next work includes testing gateway boot order, completing alert delivery and external heartbeat verification, resolving the trace-store configuration and calibrating admission across batch sizes. The experimental worktree has no production endorsement.
+## My development priorities
 
-See [attribution and capture scope](docs/attribution.md), [security boundaries](SECURITY.md) and [revision notes](CHANGELOG.md).
+My first priority is to finish the second experimental window and verify that stable production service has been restored. I have not marked restoration complete. Reliable operation at 156 thousand tokens remains a qualification goal.
+
+| Priority | Workstream | My objective |
+|---:|---|---|
+| 1 | Complete the second test window | I will close the experiment, restore the stable production configuration and verify service health. |
+| 2 | Memory after cancellation | I will measure how long memory stays unavailable after cancellation and compare it with the reservation ledger. |
+| 3 | Peak memory during admission | I will compare predicted memory with short-lived peaks on every machine and account for the highest demand. |
+| 4 | Temporary and structural refusals | I will distinguish a temporary shortage that warrants a retry from a request that cannot fit even after recovery. |
+| 5 | Hermes context management | I will keep the gateway agent within its context budget as the conversation and tool results grow. |
+| 6 | Cache budget enforcement | I will check that updates to existing entries respect the same memory budget as new entries. |
+| 7 | Prefix eviction | I will test how to retain useful prefixes without evicting unrelated entries after a short match. |
+| 8 | Distributed eviction | I will coordinate cache eviction across machines and measure how local pressure affects the group. |
+| 9 | Integrated qualification | I will work toward reliable operation at 156 thousand tokens under repeated, mixed and concurrent requests. |
+
+
+## My role and assistance
+
+I own the design decisions, scope, authorization and acceptance criteria. I used Hermes for implementation and experiments and Codex for documentation, evidence checks, offline test runs and the standalone replay. I disabled the specific firewall rule described in the incident review.
+
+[Attribution and capture scope](docs/attribution.md) · [Security boundaries](SECURITY.md) · [Revision history](CHANGELOG.md)

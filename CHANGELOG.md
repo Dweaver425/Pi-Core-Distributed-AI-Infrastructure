@@ -1,5 +1,9 @@
 # Revision history
 
+## 2.1 · December 13, 2026
+
+I documented the completed maintenance, separated the firewall incident from the coordinator reboot and updated the architecture and verification evidence. I added my implementation status, experimental progress and supplemental engineering specification. My nine development priorities start with verified restoration and end with qualification at 156 thousand tokens.
+
 ## 2.0 · December 13, 2026
 
 Removed a capture pointer from Grafana, concealed the monitoring group number and corrected three screenshot boundaries. The report embeds the original resolution of each published image.

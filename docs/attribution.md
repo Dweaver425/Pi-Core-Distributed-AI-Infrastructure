@@ -2,13 +2,13 @@
 
 I directed the integration and made the project decisions. I used Hermes for implementation and experiments and Codex for documentation, verification and the offline replay. I include an original offline example and project documentation. I do not distribute the course project, private application sources, model weights, upstream code or experimental patches.
 
-Third-party software remains attributable to its respective projects, including [EXO](https://github.com/exo-explore/exo), [MLX-LM](https://github.com/ml-explore/mlx-lm), Qwen, Hermes Agent, HAProxy, Keepalived, Ansible, Debian, Tailscale, PostgreSQL, Grafana, Homarr, Pi-hole, Uptime Kuma and Beszel. Interface marks belong to their respective owners. Review screenshot permissions and upstream license obligations before public release or any future patch distribution.
+Third-party software remains attributable to its respective projects, including [EXO](https://github.com/exo-explore/exo), [MLX-LM](https://github.com/ml-explore/mlx-lm), Qwen, Hermes Agent, HAProxy, Keepalived, Ansible, Debian, Tailscale, PostgreSQL, Grafana, Homarr, Pi-hole, Uptime Kuma and Beszel. Interface marks belong to their respective owners. Review upstream license obligations before any further distribution.
 
 All screenshots were captured December 13, 2026. The monitoring, dashboard, Domain Name System and inference images are selected live views. Crops or solid masks remove sensitive material. The graph and usage images show a local fixture in the original laboratory viewer. The replay image shows the synthetic Python example. The original full dashboards remain private. The published Grafana view uses neighboring background pixels from the same capture to remove a pointer and its glow. No measurement, label or graph changed. The monitoring group number is hidden. The overview, domain filtering summary and synthetic usage views include the full timestamp, chart border and status badge respectively.
 
 ## Upstream notices I reviewed
 
-I checked the notices in the upstream repositories for the software shown or discussed here. This list identifies the projects. I will check the captured versions, artwork and branding separately before public release.
+I checked the notices in the upstream repositories for the software shown or discussed here. This list identifies the projects. The project links identify upstream software. I claim no ownership of third-party artwork or branding.
 
 | Projects | Upstream license notice |
 |---|---|

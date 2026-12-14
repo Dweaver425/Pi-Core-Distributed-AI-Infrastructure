@@ -4,7 +4,7 @@
 
 I built Pi-Core to coordinate work between private agents and run large models on hardware I manage. One question guides my design. **When is it safe to retry?** A gateway can answer locally while every remote request fails. An agent can commit work before its acknowledgement gets lost. A model can spend ten minutes processing a prompt before it sends the first token.
 
-[Read my illustrated technical report](docs/PI_CORE_PORTFOLIO_TECHNICAL_REPORT.pdf) · [Explore the full engineering specification](docs/SWE_PROJECT_SPECIFICATION_AND_DESIGN_v2.1.pdf) · [Run my offline example](#run-the-offline-experiment)
+[Open the complete 79-page portfolio](docs/Pi-Core-Portfolio.pdf) · [Read my illustrated technical report](docs/PI_CORE_PORTFOLIO_TECHNICAL_REPORT.pdf) · [Explore the full engineering specification](docs/SWE_PROJECT_SPECIFICATION_AND_DESIGN_v2.1.pdf) · [Run my offline example](#run-the-offline-experiment)
 
 ## What I built
 

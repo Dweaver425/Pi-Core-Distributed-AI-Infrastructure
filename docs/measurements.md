@@ -16,3 +16,7 @@ My test harness reports a 102.4783-second lower-middle median for concurrent tra
 I retained the 0.70 pressure threshold after reviewing the proposed change to 0.90. Increasing the cache allowance from 2.4 to 4.8 gigabytes did not establish a repeatable advantage over control. The separate experimental memory admission trial produced three completions and nine errors classified as deferrals by the workstream. Experimental watchdog aborts at 96 thousand tokens and 128 thousand tokens show why the single clean success cannot set a mixed-use limit.
 
 I drew these results from the December 13 benchmark report, results and decisions logs, prefill investigation, experimental admission record and request series. Raw records and experimental patches are excluded for privacy and attribution review.
+
+## December 19: RTX 5090 protected-service smoke test
+
+A separate short local Basalt completion after migration reported 32 prompt tokens in 75.5 ms and 82 generated tokens in 222 ms (369.4 tokens/s), with 16 of 16 draft tokens accepted. The model reported a maximum context of 1,048,576 tokens; the smoke test did not exercise that capacity. This is not a matched EXO comparison or a measured service-overhead result. See the [migration evidence and limitations](windows-inference-services.md#directly-observed-local-inference).

@@ -20,6 +20,12 @@ I put the coordinator, dashboards and monitoring on separate hosts so I can stil
 - **Monitoring.** A fifth Raspberry Pi runs Uptime Kuma and Beszel off-site. Separate Healthchecks.io heartbeats tell me whether the host and the monitoring service are alive.
 - **Inference.** I run Hermes and local models on an NVIDIA GeForce RTX 5090 workstation. EXO distributes work across four Apple M4 Pro machines over Thunderbolt 5. The optional M1 Max development machine can stay asleep.
 
+## December 19 engineering update
+
+I separated the RTX 5090 model engine, inference gateway and controller into independent Windows services. The protected Basalt runtime uses a dedicated non-admin account. The model is loaded and a real local completion succeeded at 369.4 tokens/s on a short request. Two production controller restarts left the engine processes and their start times unchanged. The updated gateway passed authenticated local and public inference and streaming checks from the serving host; both Homarr widget definitions imported successfully. Dashboard credentials/rendering, live stop/restart and independent external-client confirmation remain acceptance items. EXO agent tool-call reliability also remains an open test item.
+
+[Read the Windows inference service architecture, migration record and remaining checks](docs/windows-inference-services.md). The 79-page portfolio and screenshots retain their original December 13 evidence scope; this addendum records later work.
+
 ## What I measured
 
 | Observation | What it tells me |
@@ -27,6 +33,8 @@ I put the coordinator, dashboards and monitoring on separate hosts so I can stil
 | Five nodes finished maintenance with zero pending upgrades and zero failed systemd units. | The coordinator returned in about two minutes. The gateway retained its owner during this window. |
 | 43 of 45 monitors were up at the fleet sweep. All 45 were up after a separate firewall repair. | The two alarms came from one unreachable service and its group. I verified remote access and credential acceptance separately. |
 | Gateway takeover took about 6.9 seconds and return took 5.0 seconds in an earlier drill. | I still plan for interrupted sessions and verify the destination after reconnecting. |
+| Two controller restarts left both Basalt process identities and creation times unchanged. | Inference-engine lifecycle is independent of controller restarts in the observed production tests. |
+| A short post-migration Basalt completion generated 82 tokens in 222 ms (369.4 tokens/s). | This confirms local inference after service migration, not matched performance equivalence or full-context qualification. |
 | Median generation reached 45.032 tokens per second on the reference run and 42.838 after cooldown. | The cooldown narrowly met my five percent tolerance. |
 | One 130,614-token input took 601.68 seconds to first output. A repeated prefix took 1.66 seconds. | I distinguish initial processing from generation speed when setting timeouts. |
 
@@ -71,7 +79,7 @@ I connect each requirement to a use case, static relationships, numbered message
 
 ## My development priorities
 
-The second test window is still open. Here’s the order I’m working in.
+The December 13 second test window remains an experimental workstream. My immediate Windows milestones are documented in the [December 19 service addendum](docs/windows-inference-services.md#next-steps). The earlier EXO development priorities remain:
 
 1. **Restore stable service.** Finish the experiment, restore the production configuration and check service health.
 2. **Track memory after cancellation.** Compare when the ledger releases a reservation with when the machine can use that memory again.

@@ -1,5 +1,9 @@
 # Revision history
 
+## December 19, 2026 · engineering addendum
+
+Documented the independent Basalt engine service, protected runtime, restricted service account, inference gateway controls, migration troubleshooting and measured local completion. Recorded two production controller restarts with unchanged Basalt PIDs and creation times, authenticated public inference/streaming checks from the serving host, live fixes for metrics and Funnel status, and successful Homarr imports after manifest corrections. Distinguished implemented and isolated-tested features from live acceptance still pending. Recorded the EXO tool-call reliability issue and preserved the December 13 portfolio and offline experiment unchanged.
+
 ## 2.1 · December 13, 2026
 
 I documented the completed maintenance, separated the firewall incident from the coordinator reboot and updated the architecture and verification evidence. I added my implementation status, experimental progress and supplemental engineering specification. My nine development priorities start with verified restoration and end with qualification at 156 thousand tokens.

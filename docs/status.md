@@ -1,6 +1,6 @@
 # What I operate and what still needs testing
 
-I use the December 13, 2026 maintenance and incident records for this assessment. A service can be installed and reachable while a particular recovery path still needs testing.
+I use the December 13, 2026 maintenance and incident records, supplemented by the December 19 Windows inference migration record, for this assessment. A service can be installed and reachable while a particular recovery path still needs testing.
 
 | Area | My assessment | Evidence and limits |
 |---|---|---|
@@ -9,7 +9,8 @@ I use the December 13, 2026 maintenance and incident records for this assessment
 | Agent coordination | Deployed | Persistent session bindings, coordinator and Hermes gateway. The firewall recovery checks stopped at authentication. |
 | Monitoring | Deployed | Uptime Kuma, Beszel, three clean hourly regression runs and two external Healthchecks.io heartbeats. Discord delivery remains unverified. |
 | Usage and dashboards | Deployed | PostgreSQL, Grafana, Homarr and the battery portal were reported operational. I have no continuous availability guarantee or whole-system wall measurement. |
-| Inference | Deployed | Four Apple machines running EXO and a separate NVIDIA inference workstation. The optional development endpoint can sleep. |
+| Inference | Deployed; lifecycle migration in progress | Four Apple machines running EXO and a separate NVIDIA inference workstation. Basalt now loads and generates under a dedicated service. EXO agent tool-call reliability remains open. The optional development endpoint can sleep. |
+| Windows inference service separation | Deployed; live lifecycle verification ongoing | Protected runtime and local completion passed; both production controller restarts preserved engine identity. Hardened gateway and controller API verification passed as reported; both widget definitions imported. Widget credentials, rendering and destructive actions, live drain and independent external confirmation remain pending. [December 19 addendum](windows-inference-services.md) |
 | Command Center and live visualization | In development | The synthetic graph renders after direct seeding. I still need to fix startup and qualify authorized live capture. |
 | Scheduling, tracing and power | Awaiting qualification | My energy-aware scheduler remains advisory. Trace retrieval and physical energy measurements lack end-to-end acceptance. |
 | Redundancy | Planned | I have no automatic coordinator takeover or qualified redundant domain name service. |

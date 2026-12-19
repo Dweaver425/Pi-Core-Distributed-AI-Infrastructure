@@ -11,3 +11,7 @@
 ## Engineering notes
 
 [Project status](status.md) · [Measurements](measurements.md) · [Memory admission](memory-admission.md) · [Firewall recovery](firewall-recovery.md) · [Attribution](attribution.md)
+
+## December 19, 2026 addendum
+
+[Independent Windows inference services: architecture, migration, security, evidence and remaining acceptance](windows-inference-services.md). This is a later engineering note, not an additional page in the original 79-page report.

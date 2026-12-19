@@ -18,3 +18,7 @@ I checked the notices in the upstream repositories for the software shown or dis
 | [Pi-hole dashboard](https://github.com/pi-hole/web/blob/master/LICENSE) | European Union Public Licence |
 
 I have excluded upstream source code, private deployment files and the original course project. The Command Center and gateway replay illustrations use synthetic data.
+
+## December 19 service addendum
+
+The Windows inference service addendum describes integration of Basalt, NSSM and the existing gateway/controller/dashboard architecture. Basalt and NSSM remain third-party software; the public repository does not redistribute their binaries, model weights, private code, scripts or credentials. Hermes assisted implementation and diagnostics; Codex consolidated the documented operator and agent evidence. The earlier screenshot and report capture dates remain unchanged.

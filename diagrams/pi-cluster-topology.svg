@@ -21,12 +21,12 @@
 <text x="296.0" y="286.7" font-family="Arial" font-weight="400" font-size="11" text-anchor="middle" fill="#162c43">worker</text>
 <text x="212" y="112" font-family="Arial" font-weight="700" font-size="13.5" text-anchor="middle" fill="#162c43">3D-printed enclosure (Snapmaker U1 · PLA+)</text>
 <rect x="420" y="100" width="180" height="72" rx="5" fill="#ffe067" stroke="#162c43" stroke-width="2"/>
-<text x="510.0" y="131.6" font-family="Arial" font-weight="700" font-size="13.5" text-anchor="middle" fill="#162c43">5-port Ethernet</text>
-<text x="510.0" y="149.8" font-family="Arial" font-weight="700" font-size="13.5" text-anchor="middle" fill="#162c43">switch</text>
+<text x="510.0" y="125.9" font-family="Arial" font-weight="700" font-size="12.5" text-anchor="middle" fill="#162c43">5-port Ethernet switch</text>
+<text x="510.0" y="141.2" font-family="Arial" font-weight="400" font-size="11" text-anchor="middle" fill="#162c43">+ Loop Prevention</text>
+<text x="510.0" y="155.5" font-family="Arial" font-weight="400" font-size="10.5" text-anchor="middle" fill="#162c43">(networking feature)</text>
 <rect x="420" y="210" width="180" height="96" rx="5" fill="#ffe067" stroke="#162c43" stroke-width="2"/>
-<text x="510.0" y="246.9" font-family="Arial" font-weight="700" font-size="13.5" text-anchor="middle" fill="#162c43">Power bank</text>
-<text x="510.0" y="263.6" font-family="Arial" font-weight="400" font-size="12" text-anchor="middle" fill="#162c43">+ Loop Prevention</text>
-<text x="510.0" y="279.2" font-family="Arial" font-weight="400" font-size="11.5" text-anchor="middle" fill="#162c43">module · On/Off · 6 A</text>
+<text x="510.0" y="255.3" font-family="Arial" font-weight="700" font-size="13.5" text-anchor="middle" fill="#162c43">Power bank</text>
+<text x="510.0" y="271.0" font-family="Arial" font-weight="400" font-size="11" text-anchor="middle" fill="#162c43">portable power source</text>
 <path d="M392 136 L420 130" stroke="#162c43" stroke-width="2" fill="none"/>
 <path d="M412.7 135.3 L420 130 L411.2 128.1" stroke="#162c43" stroke-width="2" fill="none"/>
 <path d="M411.2 128.1 L420 130 L412.7 135.3" stroke="#162c43" stroke-width="2" fill="none"/>

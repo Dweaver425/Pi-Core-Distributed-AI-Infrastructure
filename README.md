@@ -22,7 +22,7 @@ I put the coordinator, dashboards and monitoring on separate hosts so I can stil
 
 ## The physical build
 
-The control cluster lives in a 3D-printed rack I designed in Autodesk Fusion 360 and printed on a Snapmaker U1 in PLA+: four Raspberry Pi 3 Model B nodes on a dedicated Ethernet switch, a portable power source and an in-line "Loop Prevention" power module.
+The control cluster lives in a 3D-printed rack I designed in Autodesk Fusion 360 and printed on a Snapmaker U1 in PLA+: four Raspberry Pi 3 Model B nodes on a dedicated Ethernet switch and a portable power source. The switch's "Loop Prevention" marking is a networking feature, not part of power distribution.
 
 <table>
 <tr>

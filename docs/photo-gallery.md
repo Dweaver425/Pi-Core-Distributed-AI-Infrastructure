@@ -10,13 +10,13 @@ The full-resolution originals stay with me; the repository carries the optimized
 
 ![Four-node cluster rack, front view](../photos/rack-front.jpg)
 
-The assembled cluster: four node tiers stacked in the printed rack, every tier powered (status LEDs lit on all four), one cable run per tier exiting at the right. The in-line power module at the left carries the "Loop Prevention" label with its On/Off slide switch. White printed frame and cradles against the red honeycomb-ventilated side panels.
+The assembled cluster: its four Raspberry Pi 3 Model B nodes stacked one per tier in the printed rack, every tier powered (status LEDs lit on all four), one cable run per tier exiting at the right. The unit at the left carries the "Loop Prevention" label — the Ethernet switch's loop-prevention networking feature (owner-confirmed), not a power-distribution component. White printed frame and cradles against the red honeycomb-ventilated side panels.
 
 ### 2. Rack, three-quarter view
 
 ![Cluster rack, three-quarter view](../photos/rack-three-quarter.jpg)
 
-Three-quarter view of the same build: the red hexagonal-ventilation side panels, the white printed shelves and board cradles, the per-tier cable pass-throughs on the right, and the Loop Prevention power module feeding the stack from the left. The rear black distribution box gathers the per-tier cable runs.
+Three-quarter view of the same build: the red hexagonal-ventilation side panels, the white printed shelves and node cradles, and the per-tier cable pass-throughs on the right. The "Loop Prevention"-labeled unit at the left belongs to the Ethernet switch's networking feature set, not to power distribution. A black box behind the rack gathers the per-tier cable runs.
 
 ### 3. Enclosure ventilation and network cabling
 
@@ -43,5 +43,5 @@ Captured December 31, 2026. Orientation corrected at processing time; no other e
 
 ## Notes
 
-- Node-board identification and per-component purchase records are being consolidated into the hardware documentation; items not yet verified are marked pending there rather than described from photographs alone.
+- Node-board identification is owner-confirmed (December 31, 2026): the four stacked boards are the cluster's Raspberry Pi 3 Model B Rev 1.2 nodes, and the "Loop Prevention" marking belongs to the Ethernet switch as a networking feature. Per-component purchase records remain pending in the [hardware documentation](pi-cluster-hardware.md) and stay marked there rather than estimated.
 - These photographs document my own equipment on my own desk. No credentials, screen content or network identifiers are visible in the published images.

@@ -20,6 +20,42 @@ I put the coordinator, dashboards and monitoring on separate hosts so I can stil
 - **Monitoring.** A fifth Raspberry Pi runs Uptime Kuma and Beszel off-site. Separate Healthchecks.io heartbeats tell me whether the host and the monitoring service are alive.
 - **Inference.** I run Hermes and local models on an NVIDIA GeForce RTX 5090 workstation. EXO distributes work across four Apple M4 Pro machines over Thunderbolt 5. The optional M1 Max development machine can stay asleep.
 
+## The physical build
+
+The control cluster lives in a 3D-printed rack I designed in Autodesk Fusion 360 and printed on a Snapmaker U1 in PLA+: four Raspberry Pi 3 Model B nodes on a dedicated Ethernet switch, a portable power source and an in-line "Loop Prevention" power module.
+
+<table>
+<tr>
+<td><img src="photos/rack-front.jpg" width="270" alt="Four-node cluster rack, front view"></td>
+<td><img src="photos/rack-three-quarter.jpg" width="270" alt="Cluster rack, three-quarter view"></td>
+<td><img src="photos/network-cabling.jpg" width="270" alt="Enclosure ventilation and network cabling"></td>
+</tr>
+<tr>
+<td>Four-node rack, front: every tier powered, cabling exits right</td>
+<td>Honeycomb ventilation, printed cradles, per-tier cable pass-throughs</td>
+<td>Enclosure ventilation, USB and Ethernet runs, powered hub</td>
+</tr>
+</table>
+
+[Cluster hardware and bill of materials](docs/pi-cluster-hardware.md) · [Photo gallery](docs/photo-gallery.md) · [Modular enclosure redesign — in progress](docs/modular-enclosure-design.md)
+
+![Cluster and network architecture](diagrams/pi-cluster-topology.svg)
+
+## Infrastructure at a glance
+
+| System | State |
+|---|---|
+| Pi-Core control cluster (4× Raspberry Pi 3B) — coordination, agent bus, DNS filtering, shared SSH ingress | Production |
+| Off-site observation Pi — Uptime Kuma, Beszel hub, external heartbeats | Production |
+| EXO Mac cluster (4× M4 Pro, 96 GB unified memory, Thunderbolt 5 RDMA) | Production; separate experiment window |
+| RTX 5090 workstation — BasaltEngine production service; Strata on demand | Production |
+| Dell Linux server — PostgreSQL, telemetry ingest, Grafana, Homarr, Command Center | Production |
+| Hermes A2A network — peer agents, coordinator registry, audit trail | Production |
+| Command Center live visualization | In development |
+| Modular cluster enclosure — self-contained portable rebuild | Planned |
+
+The [infrastructure record](docs/infrastructure.md) carries the full detail — verified specifications, dated benchmarks and open items — and distinguishes production from experimental and planned work.
+
 ## December 19 engineering update
 
 I separated the RTX 5090 model engine, inference gateway and controller into independent Windows services. The protected Basalt runtime uses a dedicated non-admin account. The model is loaded and a real local completion succeeded at 369.4 tokens/s on a short request. Two production controller restarts left the engine processes and their start times unchanged. The updated gateway passed authenticated local and public inference and streaming checks from the serving host; both Homarr widget definitions imported successfully. Dashboard credentials/rendering, live stop/restart and independent external-client confirmation remain acceptance items. EXO agent tool-call reliability also remains an open test item.

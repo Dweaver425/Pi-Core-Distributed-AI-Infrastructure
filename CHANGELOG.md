@@ -1,5 +1,9 @@
 # Revision history
 
+## December 31, 2026 · infrastructure and hardware documentation
+
+Added the current verified infrastructure record: the four-node Pi-Core cluster (hostnames, roles, services, shared ingress, maintenance state), the off-site observation node, the four-node EXO Mac cluster with the December 20 stabilization results and dated benchmarks, the RTX 5090 workstation with the BasaltEngine production service and the Strata relationship, the Hermes A2A network, the Dell Linux server, dashboards, telemetry and power reporting, and the networking architecture. Added physical-build documentation: cluster hardware and bill of materials, the 3D-printed enclosure, and the planned modular enclosure redesign with its roadmap. Added a photo gallery (optimized, metadata-stripped photographs) and a cluster/network architecture diagram. Addresses, credentials and network identifiers remain omitted; the December 13 portfolio, the December 19 addendum and the offline experiment are unchanged.
+
 ## December 19, 2026 · engineering addendum
 
 Documented the independent Basalt engine service, protected runtime, restricted service account, inference gateway controls, migration troubleshooting and measured local completion. Recorded two production controller restarts with unchanged Basalt PIDs and creation times, authenticated public inference/streaming checks from the serving host, live fixes for metrics and Funnel status, and successful Homarr imports after manifest corrections. Distinguished implemented and isolated-tested features from live acceptance still pending. Recorded the EXO tool-call reliability issue and preserved the December 13 portfolio and offline experiment unchanged.

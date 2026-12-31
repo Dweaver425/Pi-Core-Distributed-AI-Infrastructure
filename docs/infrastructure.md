@@ -16,7 +16,7 @@
 | Off-site observation Pi | Uptime Kuma, Beszel hub, external heartbeats | Production |
 | EXO Mac cluster (4× M4 Pro, 96 GB) | Distributed inference over Thunderbolt 5 RDMA | Production; separate experiment window |
 | RTX 5090 workstation | BasaltEngine production service; Strata on demand | Production |
-| Dell Linux server | PostgreSQL, telemetry ingest, Grafana, Homarr, Command Center | Production |
+| Dell Latitude 7420 Linux server | PostgreSQL, telemetry ingest, Grafana, Homarr, Command Center | Production |
 | Hermes A2A network | Peer agents, coordinator registry, audit trail | Production |
 | Command Center live visualization | Orchestration views beyond seeded fixtures | In development |
 | Modular cluster enclosure | Self-contained portable rebuild of the cluster | Planned |
@@ -40,7 +40,7 @@ Four home Raspberry Pi 3 Model B nodes, commissioned as the Pi-Core cluster on D
 
 **Administration.** Each node is administered with dedicated per-node SSH keys, plus a separate recovery key path held off the primary workstation. The Dell server's Ansible key is authorized on all four nodes.
 
-**Physical build.** The nodes live in a 3D-printed four-tier rack enclosure designed in Autodesk Fusion 360 and printed on a Snapmaker U1 in PLA+. See [cluster hardware and bill of materials](pi-cluster-hardware.md) and the [photo gallery](photo-gallery.md). A [modular redesign](modular-enclosure-design.md) that integrates the switch and power source into one portable unit is planned.
+**Physical build.** The nodes live in a 3D-printed four-tier rack enclosure I adapted and modified in Autodesk Fusion 360 and printed on a four-toolhead Snapmaker U1 in PLA+. See [cluster hardware and bill of materials](pi-cluster-hardware.md) and the [photo gallery](photo-gallery.md). A [modular redesign](modular-enclosure-design.md) that integrates the switch and power distribution into one self-contained unit is planned.
 
 ## 2. Off-site observation node
 
@@ -112,7 +112,7 @@ My Hermes agents run as A2A peers over the private overlay: the Mac development 
 
 ## 6. Dell Linux server
 
-A Dell OptiPlex Micro Plus 7010 (Ubuntu, approximately 32 GB RAM) is my data and dashboard host:
+A Dell Latitude 7420 laptop (verified live December 31, 2026: Ubuntu 26.04.1 LTS, Intel i7-1185G7, 14 GiB RAM) is my data and dashboard host — a laptop doing server duty:
 
 - **PostgreSQL** — usage and telemetry storage.
 - **Telemetry ingest** — a tailnet-only service that accepts usage events from the collectors and exposes only a health endpoint.
@@ -152,4 +152,4 @@ Carried from [status](status.md) and the December records, so this document does
 5. EXO agent tool-call reliability; the 156,000-token qualification window.
 6. Command Center startup fix and authorized live capture.
 7. End-to-end acceptance for physical energy measurements.
-8. Hardware documentation gaps for the cluster build (exact switch/power-bank models, purchase records, print statistics) — tracked as pending in [pi-cluster-hardware.md](pi-cluster-hardware.md).
+8. Hardware documentation gaps for the cluster build (exact switch/hub models, purchase records, print statistics) — tracked as pending in [pi-cluster-hardware.md](pi-cluster-hardware.md).

@@ -1,5 +1,9 @@
 # Revision history
 
+## December 31, 2026 · README redesign and accuracy corrections
+
+Rewrote the README as a personal portfolio introduction — shorter, organized into nine sections, cluster photographs near the top, and the engineering evidence behind organized documentation links (the 79-page portfolio, technical reports, measurement records, security documentation and incident reports are unchanged). Applied owner-confirmed and live-verified accuracy corrections: the Dell server is a Latitude 7420 (verified via DMI; the earlier OptiPlex record was stale), total Raspberry Pi inventory is five (tailnet-verified), the Snapmaker U1 is described as a four-toolhead FDM toolchanger, the Amazon-sourced power device is a powered USB hub (owner-confirmed), Thunderbolt 5 bandwidth is presented as theoretical with measured inference throughput stated separately, and enclosure attribution is generic (adapted and modified existing models in Fusion 360). Added the sandbox dashboards (3D-printing business, infrastructure power telemetry, active A2A collaboration) as in-development items.
+
 ## December 31, 2026 · hardware documentation corrections
 
 Owner-confirmed the cluster hardware record: four Raspberry Pi 3 Model B Rev 1.2 nodes, and the "Loop Prevention" marking as the Ethernet switch's loop-prevention networking feature — not a power-distribution component. Corrected the hardware table, bill of materials, photo captions and architecture diagram accordingly. The hardware record now states explicitly that it describes the existing build, while the modular enclosure redesign remains a separate planned project. Purchase records and print statistics remain pending.

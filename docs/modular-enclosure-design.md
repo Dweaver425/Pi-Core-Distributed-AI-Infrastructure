@@ -4,9 +4,9 @@
 
 ## Objective
 
-Transform the current four-node rack build into a **compact, organized, portable, self-contained unit**: the entire Pi-Core cluster — computers, switch, power — in one enclosure that stays accessible and modular.
+Transform the current four-node rack build into a **compact, organized, portable, self-contained unit**: the entire Pi-Core cluster — computers, switch, power distribution — in one enclosure that stays accessible and modular.
 
-The current build (documented in [pi-cluster-hardware.md](pi-cluster-hardware.md)) separates the node rack from the switch and power source, with per-tier cabling running outside the printed structure. The redesign folds everything into one unit without sacrificing the properties that make the current build work: every node reachable, every cable traceable, ventilation unobstructed.
+The current build (documented in [pi-cluster-hardware.md](pi-cluster-hardware.md)) separates the node rack from the switch and power distribution, with per-tier cabling running outside the printed structure. The redesign folds everything into one unit without sacrificing the properties that make the current build work: every node reachable, every cable traceable, ventilation unobstructed.
 
 ## Planned features
 
@@ -14,7 +14,7 @@ From my design brief:
 
 1. All four Raspberry Pi boards in one unit.
 2. The 5-port Ethernet switch integrated.
-3. The power bank integrated.
+3. The power distribution hardware (today's powered USB hub) integrated.
 4. Integrated Ethernet and power cable management.
 5. Ventilation and cooling provisions.
 6. Accessible networking and power connections.
@@ -29,7 +29,7 @@ These are the questions the design has to answer; none is settled yet.
 | Area | Question | How I will answer it |
 |---|---|---|
 | Thermal | Do four Pi 3B nodes plus the switch stay within safe temperatures in a sealed unit? | Measured node temperatures under load; airflow path through the honeycomb panels; iterate vent area |
-| Power | What is the measured draw of the full stack, and does the power bank carry it for the target runtime? | Bench measurement per node and aggregate; bank capacity documentation (currently pending in the hardware record) |
+| Power | What is the measured draw of the full stack, and what power source carries it — today's mains-fed powered hub, or a future battery? | Bench measurement per node and aggregate; hub capacity documentation (pending in the hardware record) |
 | Modularity | What separates cleanly into sub-assemblies — node trays, switch bay, power bay, cable channels? | Concept layout in Fusion 360; one sub-assembly per printed part group |
 | Serviceability | Can a node be swapped without disassembling the unit? Are connectors and labels reachable with the unit assembled? | Maintenance-access review per bay; tool-free access as a target, verified in prototype |
 | Expansion | Is there headroom for a fifth node or future hardware without a redesign? | Bay pitch and internal volume budgeted against a planned expansion slot |

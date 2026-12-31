@@ -43,5 +43,5 @@ Captured December 31, 2026. Orientation corrected at processing time; no other e
 
 ## Notes
 
-- Node-board identification is owner-confirmed (December 31, 2026): the four stacked boards are the cluster's Raspberry Pi 3 Model B Rev 1.2 nodes, and the "Loop Prevention" marking belongs to the Ethernet switch as a networking feature. Per-component purchase records remain pending in the [hardware documentation](pi-cluster-hardware.md) and stay marked there rather than estimated.
+- Node-board identification is owner-confirmed (December 31, 2026): the four stacked boards are the cluster's Raspberry Pi 3 Model B Rev 1.2 nodes, the "Loop Prevention" marking belongs to the Ethernet switch as a networking feature, and the Amazon-sourced power device is a powered USB hub — not a battery power bank. Per-component purchase records remain pending in the [hardware documentation](pi-cluster-hardware.md) and stay marked there rather than estimated.
 - These photographs document my own equipment on my own desk. No credentials, screen content or network identifiers are visible in the published images.

@@ -6,12 +6,11 @@
 
 | Component | Specification | Source / status |
 |---|---|---|
-| Cluster computers | 4 × Raspberry Pi 3 Model B Rev 1.2 | Owner inventory — documented |
+| Cluster computers | 4 × Raspberry Pi 3 Model B Rev 1.2 | Owner inventory — owner-confirmed December 31, 2026 |
 | 3D printer | Snapmaker U1 (3-in-1 FDM printer) | Owner inventory — documented |
 | Filament | PLA+ — red and white, per the finished prints | Owner inventory — documented |
-| Network switch | 5-port Ethernet switch | Sourced from Micro Center — exact model, link and cost: **pending** |
+| Network switch | 5-port Ethernet switch; carries the "Loop Prevention" loop-prevention networking feature (owner-confirmed December 31, 2026 — a networking setting, not power distribution) | Sourced from Micro Center — exact model, link and cost: **pending** |
 | Power source | Portable power bank | Sourced from Amazon — exact model, link, cost and capacity: **pending** |
-| In-line power module | Module labeled "Loop Prevention" with On/Off slide switch, 6 A fuse marking and barrel-style connector, visible in the build photos | Visible in photographs — functional documentation: **pending** |
 | Cabling | Ethernet and power cables, one run per node tier | Documented |
 | Enclosure | 3D-printed four-tier rack case (white frame and cradles, red honeycomb-ventilated side panels, red top lid) | Designed in Autodesk Fusion 360, printed on the Snapmaker U1 — documented |
 
@@ -54,16 +53,16 @@ Design software: **Autodesk Fusion 360**. Printed on the **Snapmaker U1** in **P
 |---|---:|---|---|
 | Raspberry Pi 3 Model B Rev 1.2 | 4 | 1 GB RAM nodes, wired-only build | Documented |
 | microSD cards | 4 | One per node; capacity not recorded | Pending |
-| 5-port Ethernet switch | 1 | Micro Center purchase | Model/link/cost pending |
+| 5-port Ethernet switch | 1 | Micro Center purchase; includes the Loop Prevention networking feature | Model/link/cost pending |
 | Power bank | 1 | Amazon purchase | Model/link/cost/capacity pending |
-| "Loop Prevention" power module | 1 | On/Off switch, 6 A fuse marking | Functional documentation pending |
 | Ethernet cables | 4+ | One per node tier | Documented |
-| Power cables | per build | Node feeds + module input | Documented |
+| Power cables | per build | Node feeds + power-source input | Documented |
 | 3D-printed enclosure | 1 set | Fusion 360 design, PLA+ (red/white) | Documented; print stats pending |
 | Filament (PLA+) | — | Red and white spools | Brand not recorded — pending |
 
 ## Verification notes
 
-- Node count, OS, kernel, services and the virtual ingress were verified live on December 13–15, 2026 (commissioning report, maintenance log and overnight verification on the operator hosts).
-- Board revision (Rev 1.2), the switch's Micro Center origin, the power bank's Amazon origin, the Fusion 360 design and the Snapmaker U1 / PLA+ build come from my hardware inventory and the build record.
-- Build photographs: [photo gallery](photo-gallery.md). Board-level identification of the stacked nodes and the per-component purchase records are being consolidated; entries not yet verified stay marked pending above rather than being estimated.
+- This document describes the **existing** physical build. The planned modular rebuild that would integrate the nodes, switch and power bank into one unit is a separate ongoing project — [modular enclosure design](modular-enclosure-design.md) — and is not part of this record.
+- Node count, board model (4 × Raspberry Pi 3 Model B Rev 1.2), the switch's Micro Center origin and its Loop Prevention networking feature, the power bank's Amazon origin, the Fusion 360 design and the Snapmaker U1 / PLA+ build are owner-confirmed (December 31, 2026).
+- Node OS, kernel, services and the virtual ingress were verified live on December 13–15, 2026 (commissioning report, maintenance log and overnight verification on the operator hosts).
+- Build photographs: [photo gallery](photo-gallery.md). Per-component purchase records (exact switch and power-bank models, links, costs) and print statistics remain pending and stay marked pending above rather than being estimated.
